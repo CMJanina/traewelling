@@ -558,7 +558,7 @@ class StationController extends Controller
         security: [['passport' => ['create-statuses']], ['token' => []]],
         tags: ['Checkin'],
         parameters: [
-            new OA\Parameter(name: 'id', description: 'station id', in: 'path', example: '1337'),
+            new OA\Parameter(name: 'id', description: 'station id', in: 'path', schema: new OA\Schema(type: 'integer'), example: 1337),
             new OA\Parameter(
                 name: 'withIdentifiers',
                 description: 'Include station identifiers in the response.',

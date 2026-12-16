@@ -189,12 +189,14 @@ class StatisticsController extends Controller
                 name: 'from',
                 description: 'Start date for the statistics',
                 in: 'query',
+                schema: new OA\Schema(type: 'string', format: 'date-time'),
                 example: '2021-01-01T00:00:00.000Z',
             ),
             new OA\Parameter(
                 name: 'until',
                 description: 'End date for the statistics',
                 in: 'query',
+                schema: new OA\Schema(type: 'string', format: 'date-time'),
                 example: '2021-02-01T00:00:00.000Z',
             ),
         ],
@@ -488,8 +490,8 @@ class StatisticsController extends Controller
         security: [['passport' => ['read-statistics']], ['token' => []]],
         tags: ['Statistics'],
         parameters: [
-            new OA\Parameter(name: 'from', description: 'Start date', in: 'query', example: '2024-01-01'),
-            new OA\Parameter(name: 'until', description: 'End date', in: 'query', example: '2024-12-31'),
+            new OA\Parameter(name: 'from', description: 'Start date', in: 'query', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-01-01'),
+            new OA\Parameter(name: 'until', description: 'End date', in: 'query', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-12-31'),
         ],
         responses: [
             new OA\Response(
@@ -545,8 +547,8 @@ class StatisticsController extends Controller
         security: [['passport' => ['read-statistics']], ['token' => []]],
         tags: ['Statistics'],
         parameters: [
-            new OA\Parameter(name: 'from', description: 'Start date', in: 'query', example: '2024-01-01'),
-            new OA\Parameter(name: 'until', description: 'End date', in: 'query', example: '2024-12-31'),
+            new OA\Parameter(name: 'from', description: 'Start date', in: 'query', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-01-01'),
+            new OA\Parameter(name: 'until', description: 'End date', in: 'query', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-12-31'),
         ],
         responses: [
             new OA\Response(
@@ -672,8 +674,8 @@ class StatisticsController extends Controller
         security: [['passport' => ['read-statistics']], ['token' => []]],
         tags: ['Statistics'],
         parameters: [
-            new OA\Parameter(name: 'from', in: 'query', description: 'Start date', example: '2024-01-01'),
-            new OA\Parameter(name: 'until', in: 'query', description: 'End date', example: '2024-12-31'),
+            new OA\Parameter(name: 'from', in: 'query', description: 'Start date', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-01-01'),
+            new OA\Parameter(name: 'until', in: 'query', description: 'End date', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-12-31'),
             new OA\Parameter(
                 name: 'order',
                 description: 'Sort order of lines, routes and operators',
@@ -769,8 +771,8 @@ class StatisticsController extends Controller
         security: [['passport' => ['read-statistics']], ['token' => []]],
         tags: ['Statistics'],
         parameters: [
-            new OA\Parameter(name: 'from', in: 'query', description: 'Start date', example: '2024-01-01'),
-            new OA\Parameter(name: 'until', in: 'query', description: 'End date', example: '2024-12-31'),
+            new OA\Parameter(name: 'from', in: 'query', description: 'Start date', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-01-01'),
+            new OA\Parameter(name: 'until', in: 'query', description: 'End date', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-12-31'),
         ],
         responses: [
             new OA\Response(
@@ -833,8 +835,8 @@ class StatisticsController extends Controller
         security: [['passport' => ['read-statistics']], ['token' => []]],
         tags: ['Statistics'],
         parameters: [
-            new OA\Parameter(name: 'from', in: 'query', description: 'Start date', example: '2024-01-01'),
-            new OA\Parameter(name: 'until', in: 'query', description: 'End date', example: '2024-12-31'),
+            new OA\Parameter(name: 'from', in: 'query', description: 'Start date', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-01-01'),
+            new OA\Parameter(name: 'until', in: 'query', description: 'End date', schema: new OA\Schema(type: 'string', format: 'date'), example: '2024-12-31'),
         ],
         responses: [
             new OA\Response(

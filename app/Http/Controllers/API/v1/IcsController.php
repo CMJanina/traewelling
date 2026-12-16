@@ -18,7 +18,7 @@ class IcsController extends Controller
         operationId: 'createIcsToken',
         description: 'Create a new ICS token for the authenticated user',
         summary: 'Create ICS token',
-        security: [['oauth2_security_example' => ['write:projects', 'read:projects']]],
+        security: [['passport' => ['write-settings-calendar']], ['token' => []]],
         tags: ['ICS Tokens'],
         requestBody: new OA\RequestBody(
             required: true,
@@ -88,7 +88,7 @@ class IcsController extends Controller
         operationId: 'revokeIcsToken',
         description: 'Revoke an ICS token of the authenticated user',
         summary: 'Revoke ICS token',
-        security: [['oauth2_security_example' => ['write:projects', 'read:projects']]],
+        security: [['passport' => ['write-settings-calendar']], ['token' => []]],
         tags: ['ICS Tokens'],
         parameters: [
             new OA\Parameter(
@@ -120,7 +120,7 @@ class IcsController extends Controller
         operationId: 'getIcsTokens',
         description: 'Get all ICS tokens of the authenticated user',
         summary: 'Get ICS tokens',
-        security: [['oauth2_security_example' => ['write:projects', 'read:projects']]],
+        security: [['passport' => ['write-settings-calendar']], ['token' => []]],
         tags: ['ICS Tokens'],
         responses: [
             new OA\Response(

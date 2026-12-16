@@ -3124,6 +3124,17 @@
                         "in": "path",
                         "description": "UUID of the station. The legacy Träwelling-ID is still accepted.",
                         "required": true,
+                        "schema": {
+                            "oneOf": [
+                                {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
                         "example": "00000000-0000-0000-0000-000000000000"
                     }
                 ],
@@ -3266,10 +3277,12 @@
                 },
                 "security": [
                     {
-                        "oauth2_security_example": [
-                            "write:projects",
-                            "read:projects"
+                        "passport": [
+                            "write-settings-calendar"
                         ]
+                    },
+                    {
+                        "token": []
                     }
                 ]
             },
@@ -3306,10 +3319,12 @@
                 },
                 "security": [
                     {
-                        "oauth2_security_example": [
-                            "write:projects",
-                            "read:projects"
+                        "passport": [
+                            "write-settings-calendar"
                         ]
+                    },
+                    {
+                        "token": []
                     }
                 ]
             }
@@ -3344,10 +3359,12 @@
                 },
                 "security": [
                     {
-                        "oauth2_security_example": [
-                            "write:projects",
-                            "read:projects"
+                        "passport": [
+                            "write-settings-calendar"
                         ]
+                    },
+                    {
+                        "token": []
                     }
                 ]
             }
@@ -3992,7 +4009,7 @@
                                     "type": "object",
                                     "properties": {
                                         "data": {
-                                            "$ref": "#/components/schemas/Privacy Policy"
+                                            "$ref": "#/components/schemas/PrivacyPolicy"
                                         }
                                     },
                                     "required": [
@@ -4019,6 +4036,10 @@
                         "in": "path",
                         "description": "ID of the privacy policy",
                         "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        },
                         "example": "cec8587a-c73d-45dd-b35e-04f8edf637fc"
                     }
                 ],
@@ -6106,7 +6127,10 @@
                         "in": "path",
                         "description": "station id",
                         "required": true,
-                        "example": "1337"
+                        "schema": {
+                            "type": "integer"
+                        },
+                        "example": 1337
                     },
                     {
                         "name": "withIdentifiers",
@@ -6713,12 +6737,20 @@
                         "name": "from",
                         "in": "query",
                         "description": "Start date for the statistics",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
                         "example": "2021-01-01T00:00:00.000Z"
                     },
                     {
                         "name": "until",
                         "in": "query",
                         "description": "End date for the statistics",
+                        "schema": {
+                            "type": "string",
+                            "format": "date-time"
+                        },
                         "example": "2021-02-01T00:00:00.000Z"
                     }
                 ],
@@ -6975,12 +7007,20 @@
                         "name": "from",
                         "in": "query",
                         "description": "Start date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-01-01"
                     },
                     {
                         "name": "until",
                         "in": "query",
                         "description": "End date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-12-31"
                     }
                 ],
@@ -7044,12 +7084,20 @@
                         "name": "from",
                         "in": "query",
                         "description": "Start date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-01-01"
                     },
                     {
                         "name": "until",
                         "in": "query",
                         "description": "End date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-12-31"
                     }
                 ],
@@ -7299,12 +7347,20 @@
                         "name": "from",
                         "in": "query",
                         "description": "Start date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-01-01"
                     },
                     {
                         "name": "until",
                         "in": "query",
                         "description": "End date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-12-31"
                     },
                     {
@@ -7510,12 +7566,20 @@
                         "name": "from",
                         "in": "query",
                         "description": "Start date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-01-01"
                     },
                     {
                         "name": "until",
                         "in": "query",
                         "description": "End date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-12-31"
                     }
                 ],
@@ -7619,12 +7683,20 @@
                         "name": "from",
                         "in": "query",
                         "description": "Start date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-01-01"
                     },
                     {
                         "name": "until",
                         "in": "query",
                         "description": "End date",
+                        "schema": {
+                            "type": "string",
+                            "format": "date"
+                        },
                         "example": "2024-12-31"
                     }
                 ],
@@ -9514,7 +9586,10 @@
                         "name": "id",
                         "in": "path",
                         "description": "Träwelling-ID of the station (you can look this up with [trainStationAutocomplete](#/Checkin/trainStationAutocomplete))",
-                        "required": true
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
                     },
                     {
                         "name": "when",
@@ -9676,6 +9751,9 @@
                         "in": "query",
                         "description": "HAFAS trip ID (fetched from departures)",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
                         "example": "1|323306|1|80|17072022"
                     },
                     {
@@ -9683,6 +9761,9 @@
                         "in": "query",
                         "description": "line name for that train",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
                         "example": "S 4"
                     }
                 ],
@@ -9744,6 +9825,9 @@
                         "in": "query",
                         "description": "latitude",
                         "required": true,
+                        "schema": {
+                            "type": "number"
+                        },
                         "example": 48.991
                     },
                     {
@@ -9751,6 +9835,9 @@
                         "in": "query",
                         "description": "longitude",
                         "required": true,
+                        "schema": {
+                            "type": "number"
+                        },
                         "example": 8.4005
                     }
                 ],
@@ -9931,6 +10018,9 @@
                         "in": "path",
                         "description": "station query",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
                         "example": "Karls"
                     }
                 ],
@@ -11208,6 +11298,9 @@
                         "in": "path",
                         "description": "username",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
                         "example": "Gertrud123"
                     },
                     {
@@ -11289,6 +11382,9 @@
                         "in": "path",
                         "description": "username",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
                         "example": "Gertrud123"
                     },
                     {
@@ -11762,6 +11858,9 @@
                         "in": "path",
                         "description": "If this is given, the search will be performed on the username and (display)name (or-search)",
                         "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
                         "example": "Gertrud123"
                     },
                     {
@@ -11842,13 +11941,19 @@
                         "name": "username",
                         "in": "query",
                         "description": "Search for parts username",
-                        "required": false
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     },
                     {
                         "name": "name",
                         "in": "query",
                         "description": "Search for parts of users (display)name",
-                        "required": false
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
                     }
                 ],
                 "responses": {
@@ -15345,7 +15450,7 @@
                     "to"
                 ]
             },
-            "Privacy Policy": {
+            "PrivacyPolicy": {
                 "type": "object",
                 "properties": {
                     "id": {

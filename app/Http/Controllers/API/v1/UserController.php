@@ -77,6 +77,7 @@ class UserController extends Controller
                 name: 'username',
                 description: 'username',
                 in: 'path',
+                schema: new OA\Schema(type: 'string'),
                 example: 'Gertrud123',
             ),
             new OA\Parameter(
@@ -141,6 +142,7 @@ class UserController extends Controller
                 name: 'username',
                 description: 'username',
                 in: 'path',
+                schema: new OA\Schema(type: 'string'),
                 example: 'Gertrud123',
             ),
             new OA\Parameter(
@@ -495,6 +497,7 @@ class UserController extends Controller
                 name: 'query',
                 description: 'If this is given, the search will be performed on the username and (display)name (or-search)',
                 in: 'path',
+                schema: new OA\Schema(type: 'string'),
                 example: 'Gertrud123',
             ),
             new OA\Parameter(
@@ -554,12 +557,14 @@ class UserController extends Controller
                 description: 'Search for parts username',
                 in: 'query',
                 required: false,
+                schema: new OA\Schema(type: 'string'),
             ),
             new OA\Parameter(
                 name: 'name',
                 description: 'Search for parts of users (display)name',
                 in: 'query',
                 required: false,
+                schema: new OA\Schema(type: 'string'),
             ),
         ],
         responses: [

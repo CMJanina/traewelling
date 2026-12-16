@@ -29,6 +29,10 @@ class HomeStationController extends Controller
                 description: 'UUID of the station. The legacy Träwelling-ID is still accepted.',
                 in: 'path',
                 required: true,
+                schema: new OA\Schema(oneOf: [
+                    new OA\Schema(type: 'string', format: 'uuid'),
+                    new OA\Schema(type: 'integer'),
+                ]),
                 example: '00000000-0000-0000-0000-000000000000',
             ),
         ],

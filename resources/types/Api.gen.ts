@@ -4707,7 +4707,7 @@ export class Api<
      * @secure
      */
     getStatusesForUser: (
-      username: any,
+      username: string,
       query?: {
         /** Page of pagination */
         page?: number;
@@ -4742,7 +4742,7 @@ export class Api<
      * @secure
      */
     showUser: (
-      username: any,
+      username: string,
       query?: {
         /** Page of pagination */
         page?: number;
@@ -4876,7 +4876,7 @@ export class Api<
      * @secure
      */
     searchUsers: (
-      query: any,
+      query: string,
       queryParams?: {
         /** Page of pagination */
         page?: number;
@@ -4915,9 +4915,9 @@ export class Api<
         /** Page of pagination */
         page?: number;
         /** Search for parts username */
-        username?: any;
+        username?: string;
         /** Search for parts of users (display)name */
-        name?: any;
+        name?: string;
       },
       params: RequestParams = {},
     ) =>
@@ -4949,7 +4949,7 @@ export class Api<
      * @request PUT:/v1/station/{id}/home
      * @secure
      */
-    setHomeStation: (id: any, params: RequestParams = {}) =>
+    setHomeStation: (id: string | number, params: RequestParams = {}) =>
       this.request<
         {
           data: StationResource;
@@ -5017,7 +5017,7 @@ export class Api<
      * @secure
      */
     getDepartures: (
-      id: any,
+      id: number,
       query?: {
         /**
          * When to get the departures (default: now). If you omit the timezone, the datetime is interpreted as localtime. This is especially helpful when träwelling abroad.
@@ -5802,7 +5802,7 @@ export class Api<
      * @request PUT:/v1/privacy-policies/{id}/acceptance
      * @secure
      */
-    acceptPrivacyPolicy: (id: any, params: RequestParams = {}) =>
+    acceptPrivacyPolicy: (id: string, params: RequestParams = {}) =>
       this.request<void, void>({
         path: `/v1/privacy-policies/${id}/acceptance`,
         method: "PUT",
@@ -6892,7 +6892,7 @@ export class Api<
      * @secure
      */
     showStation: (
-      id: any,
+      id: number,
       query?: {
         /** Include station identifiers in the response. */
         withIdentifiers?: boolean;
@@ -7156,14 +7156,16 @@ export class Api<
       query?: {
         /**
          * Start date for the statistics
+         * @format date-time
          * @example "2021-01-01T00:00:00.000Z"
          */
-        from?: any;
+        from?: string;
         /**
          * End date for the statistics
+         * @format date-time
          * @example "2021-02-01T00:00:00.000Z"
          */
-        until?: any;
+        until?: string;
       },
       params: RequestParams = {},
     ) =>
@@ -7298,14 +7300,16 @@ export class Api<
       query?: {
         /**
          * Start date
+         * @format date
          * @example "2024-01-01"
          */
-        from?: any;
+        from?: string;
         /**
          * End date
+         * @format date
          * @example "2024-12-31"
          */
-        until?: any;
+        until?: string;
       },
       params: RequestParams = {},
     ) =>
@@ -7342,14 +7346,16 @@ export class Api<
       query?: {
         /**
          * Start date
+         * @format date
          * @example "2024-01-01"
          */
-        from?: any;
+        from?: string;
         /**
          * End date
+         * @format date
          * @example "2024-12-31"
          */
-        until?: any;
+        until?: string;
       },
       params: RequestParams = {},
     ) =>
@@ -7464,14 +7470,16 @@ export class Api<
       query?: {
         /**
          * Start date
+         * @format date
          * @example "2024-01-01"
          */
-        from?: any;
+        from?: string;
         /**
          * End date
+         * @format date
          * @example "2024-12-31"
          */
-        until?: any;
+        until?: string;
         /**
          * Sort order of lines, routes and operators
          * @default "count"
@@ -7571,14 +7579,16 @@ export class Api<
       query?: {
         /**
          * Start date
+         * @format date
          * @example "2024-01-01"
          */
-        from?: any;
+        from?: string;
         /**
          * End date
+         * @format date
          * @example "2024-12-31"
          */
-        until?: any;
+        until?: string;
       },
       params: RequestParams = {},
     ) =>
@@ -7614,14 +7624,16 @@ export class Api<
       query?: {
         /**
          * Start date
+         * @format date
          * @example "2024-01-01"
          */
-        from?: any;
+        from?: string;
         /**
          * End date
+         * @format date
          * @example "2024-12-31"
          */
-        until?: any;
+        until?: string;
       },
       params: RequestParams = {},
     ) =>
@@ -8153,12 +8165,12 @@ export class Api<
          * HAFAS trip ID (fetched from departures)
          * @example "1|323306|1|80|17072022"
          */
-        hafasTripId: any;
+        hafasTripId: string;
         /**
          * line name for that train
          * @example "S 4"
          */
-        lineName: any;
+        lineName: string;
       },
       params: RequestParams = {},
     ) =>
@@ -8191,12 +8203,12 @@ export class Api<
          * latitude
          * @example 48.991
          */
-        latitude: any;
+        latitude: number;
         /**
          * longitude
          * @example 8.4005
          */
-        longitude: any;
+        longitude: number;
       },
       params: RequestParams = {},
     ) =>
@@ -8260,7 +8272,7 @@ export class Api<
      * @request GET:/v1/trains/station/autocomplete/{query}
      * @secure
      */
-    trainStationAutocomplete: (query: any, params: RequestParams = {}) =>
+    trainStationAutocomplete: (query: string, params: RequestParams = {}) =>
       this.request<
         {
           data: StationResource[];

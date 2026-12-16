@@ -61,6 +61,7 @@ class PrivacyPolicyController extends Controller
                 description: 'ID of the privacy policy',
                 in: 'path',
                 required: true,
+                schema: new OA\Schema(type: 'string', format: 'uuid'),
                 example: 'cec8587a-c73d-45dd-b35e-04f8edf637fc',
             ),
         ],

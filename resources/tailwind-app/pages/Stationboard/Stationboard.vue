@@ -82,7 +82,7 @@ async function fetchDepartures(time?: string): Promise<void> {
     loading.value = true;
     try {
         const when = fetchTime.value.toISO() ?? undefined;
-        const res = await api.station.getDepartures(stationId.value, {
+        const res = await api.station.getDepartures(Number(stationId.value), {
             when,
             travelType: travelType.value ? (travelType.value as TravelType) : undefined,
             radius: radius.value || undefined,

@@ -10,7 +10,7 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use OpenApi\Attributes as OA;
 
 #[OA\Schema(
-    schema: 'Privacy Policy',
+    schema: 'PrivacyPolicy',
     required: ['id', 'validFrom', 'de', 'en', 'acceptedAt', 'hasOldAcceptance', 'upcoming'],
     properties: [
         new OA\Property(

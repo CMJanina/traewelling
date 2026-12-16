@@ -62,6 +62,7 @@ class TransportController extends Controller
                 description: 'Träwelling-ID of the station (you can look this up with [trainStationAutocomplete](#/Checkin/trainStationAutocomplete))',
                 in: 'path',
                 required: true,
+                schema: new OA\Schema(type: 'integer'),
             ),
             new OA\Parameter(
                 name: 'when',
@@ -241,6 +242,7 @@ class TransportController extends Controller
                 description: 'HAFAS trip ID (fetched from departures)',
                 in: 'query',
                 required: true,
+                schema: new OA\Schema(type: 'string'),
                 example: '1|323306|1|80|17072022',
             ),
             new OA\Parameter(
@@ -248,6 +250,7 @@ class TransportController extends Controller
                 description: 'line name for that train',
                 in: 'query',
                 required: true,
+                schema: new OA\Schema(type: 'string'),
                 example: 'S 4',
             ),
         ],
@@ -310,6 +313,7 @@ class TransportController extends Controller
                 description: 'latitude',
                 in: 'query',
                 required: true,
+                schema: new OA\Schema(type: 'number'),
                 example: 48.991,
             ),
             new OA\Parameter(
@@ -317,6 +321,7 @@ class TransportController extends Controller
                 description: 'longitude',
                 in: 'query',
                 required: true,
+                schema: new OA\Schema(type: 'number'),
                 example: 8.4005,
             ),
         ],
@@ -495,6 +500,7 @@ class TransportController extends Controller
                 name: 'query',
                 description: 'station query',
                 in: 'path',
+                schema: new OA\Schema(type: 'string'),
                 example: 'Karls',
             ),
         ],
