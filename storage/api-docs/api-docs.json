@@ -251,7 +251,7 @@
                 ]
             }
         },
-        "/v1/admin/events/{id}": {
+        "/v1/admin/events/{uuid}": {
             "get": {
                 "tags": [
                     "Admin"
@@ -260,12 +260,22 @@
                 "operationId": "getAdminEvent",
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "uuid",
                         "in": "path",
+                        "description": "UUID of the event. The legacy ID is still accepted.",
                         "required": true,
                         "schema": {
-                            "type": "integer"
-                        }
+                            "oneOf": [
+                                {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "example": "00000000-0000-0000-0000-000000000000"
                     }
                 ],
                 "responses": {
@@ -311,12 +321,22 @@
                 "operationId": "updateAdminEvent",
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "uuid",
                         "in": "path",
+                        "description": "UUID of the event. The legacy ID is still accepted.",
                         "required": true,
                         "schema": {
-                            "type": "integer"
-                        }
+                            "oneOf": [
+                                {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "example": "00000000-0000-0000-0000-000000000000"
                     }
                 ],
                 "requestBody": {
@@ -375,12 +395,22 @@
                 "operationId": "deleteAdminEvent",
                 "parameters": [
                     {
-                        "name": "id",
+                        "name": "uuid",
                         "in": "path",
+                        "description": "UUID of the event. The legacy ID is still accepted.",
                         "required": true,
                         "schema": {
-                            "type": "integer"
-                        }
+                            "oneOf": [
+                                {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
+                        },
+                        "example": "00000000-0000-0000-0000-000000000000"
                     }
                 ],
                 "responses": {
@@ -495,6 +525,10 @@
                                                         "properties": {
                                                             "id": {
                                                                 "type": "integer"
+                                                            },
+                                                            "uuid": {
+                                                                "type": "string",
+                                                                "format": "uuid"
                                                             },
                                                             "name": {
                                                                 "type": "string"
@@ -832,8 +866,23 @@
                                         "nullable": true
                                     },
                                     "eventId": {
-                                        "type": "integer",
-                                        "nullable": true
+                                        "description": "UUID of the event. The legacy ID is still accepted.",
+                                        "oneOf": [
+                                            {
+                                                "type": "string",
+                                                "format": "uuid"
+                                            },
+                                            {
+                                                "type": "integer"
+                                            },
+                                            {
+                                                "type": "object",
+                                                "nullable": true,
+                                                "enum": [
+                                                    null
+                                                ]
+                                            }
+                                        ]
                                     },
                                     "points": {
                                         "type": "integer",
@@ -1153,6 +1202,91 @@
                     },
                     "404": {
                         "description": "Not found"
+                    }
+                },
+                "security": [
+                    {
+                        "passport": []
+                    },
+                    {
+                        "token": []
+                    }
+                ]
+            },
+            "put": {
+                "tags": [
+                    "Admin"
+                ],
+                "summary": "Update user",
+                "description": "Admin only. Updates the given fields of a user.",
+                "operationId": "updateAdminUser",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "username": {
+                                        "type": "string",
+                                        "maxLength": 25
+                                    },
+                                    "displayName": {
+                                        "type": "string",
+                                        "maxLength": 50
+                                    },
+                                    "bio": {
+                                        "type": "string",
+                                        "nullable": true,
+                                        "maxLength": 255
+                                    },
+                                    "profileLinks": {
+                                        "type": "array",
+                                        "items": {
+                                            "$ref": "#/components/schemas/ProfileLinkResource"
+                                        }
+                                    },
+                                    "privateProfile": {
+                                        "type": "boolean"
+                                    },
+                                    "preventIndex": {
+                                        "type": "boolean"
+                                    },
+                                    "timezone": {
+                                        "type": "string",
+                                        "example": "Europe/Berlin"
+                                    },
+                                    "language": {
+                                        "type": "string",
+                                        "example": "de"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "204": {
+                        "description": "User updated"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not found"
+                    },
+                    "422": {
+                        "description": "Validation error"
                     }
                 },
                 "security": [
@@ -6125,12 +6259,20 @@
                     {
                         "name": "id",
                         "in": "path",
-                        "description": "station id",
+                        "description": "UUID of the station. The legacy Träwelling-ID is still accepted.",
                         "required": true,
                         "schema": {
-                            "type": "integer"
+                            "oneOf": [
+                                {
+                                    "type": "string",
+                                    "format": "uuid"
+                                },
+                                {
+                                    "type": "integer"
+                                }
+                            ]
                         },
-                        "example": 1337
+                        "example": "00000000-0000-0000-0000-000000000000"
                     },
                     {
                         "name": "withIdentifiers",
@@ -6162,6 +6304,9 @@
                     },
                     "401": {
                         "description": "Unauthorized"
+                    },
+                    "404": {
+                        "description": "Not Found"
                     },
                     "503": {
                         "description": "There has been an error with our data provider"
@@ -6730,7 +6875,7 @@
                 "tags": [
                     "Statistics"
                 ],
-                "summary": "Get personal statistics",
+                "summary": "Get personal statistics for a date range of at most 731 days, by default the last 4 weeks",
                 "operationId": "getStatistics",
                 "parameters": [
                     {
@@ -6981,6 +7126,9 @@
                     },
                     "403": {
                         "description": "User not authorized to access this"
+                    },
+                    "422": {
+                        "description": "Validation error"
                     }
                 },
                 "security": [
@@ -9749,7 +9897,7 @@
                     {
                         "name": "hafasTripId",
                         "in": "query",
-                        "description": "HAFAS trip ID (fetched from departures)",
+                        "description": "Trip ID (fetched from departures) or UUID of the trip",
                         "required": true,
                         "schema": {
                             "type": "string"
@@ -9793,7 +9941,7 @@
                         "description": "Unauthorized"
                     },
                     "404": {
-                        "description": "No station found"
+                        "description": "Trip not found"
                     },
                     "503": {
                         "description": "There has been an error with our data provider"
@@ -13285,10 +13433,24 @@
                         "$ref": "#/components/schemas/StatusVisibility"
                     },
                     "eventId": {
-                        "type": "string",
-                        "description": "The ID of the event this status is related to - or null",
-                        "nullable": true,
-                        "example": "1"
+                        "description": "UUID of the event this status is related to, or null. The legacy ID is still accepted.",
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "object",
+                                "nullable": true,
+                                "enum": [
+                                    null
+                                ]
+                            }
+                        ],
+                        "example": "00000000-0000-0000-0000-000000000000"
                     },
                     "manualDeparture": {
                         "type": "string",
@@ -13394,10 +13556,24 @@
                         "$ref": "#/components/schemas/StatusVisibility"
                     },
                     "eventId": {
-                        "type": "integer",
-                        "description": "Id of an event the status should be connected to",
-                        "nullable": true,
-                        "example": 1
+                        "description": "UUID of an event the status should be connected to. The legacy ID is still accepted.",
+                        "oneOf": [
+                            {
+                                "type": "string",
+                                "format": "uuid"
+                            },
+                            {
+                                "type": "integer"
+                            },
+                            {
+                                "type": "object",
+                                "nullable": true,
+                                "enum": [
+                                    null
+                                ]
+                            }
+                        ],
+                        "example": "00000000-0000-0000-0000-000000000000"
                     },
                     "toot": {
                         "type": "boolean",
@@ -13620,7 +13796,7 @@
                     "bio": {
                         "type": "string",
                         "nullable": true,
-                        "maxLength": 500,
+                        "maxLength": 255,
                         "example": "Hi there! I am Gertrud!"
                     },
                     "experimental": {
@@ -14135,6 +14311,29 @@
                         "description": "URL of the uploaded profile picture. Null if the user has no uploaded picture.",
                         "nullable": true
                     },
+                    "bio": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "profileLinks": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/ProfileLinkResource"
+                        }
+                    },
+                    "privateProfile": {
+                        "type": "boolean"
+                    },
+                    "preventIndex": {
+                        "type": "boolean"
+                    },
+                    "timezone": {
+                        "type": "string"
+                    },
+                    "language": {
+                        "type": "string",
+                        "nullable": true
+                    },
                     "lastLogin": {
                         "type": "string",
                         "format": "date-time",
@@ -14240,6 +14439,12 @@
                     "hasPassword",
                     "mastodonUrl",
                     "profilePictureUrl",
+                    "bio",
+                    "profileLinks",
+                    "privateProfile",
+                    "preventIndex",
+                    "timezone",
+                    "language",
                     "lastLogin",
                     "createdAt",
                     "trainDistance",
@@ -14783,6 +14988,11 @@
                         "type": "integer",
                         "example": 1
                     },
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
                     "name": {
                         "type": "string",
                         "example": "Berlin Bahnhofsfest"
@@ -14851,6 +15061,7 @@
                 },
                 "required": [
                     "id",
+                    "uuid",
                     "name",
                     "slug",
                     "hashtag",
@@ -14872,6 +15083,11 @@
                         "type": "integer",
                         "example": 39
                     },
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
+                    },
                     "slug": {
                         "type": "string",
                         "example": "9_euro_ticket"
@@ -14889,6 +15105,7 @@
                 },
                 "required": [
                     "id",
+                    "uuid",
                     "slug",
                     "totalDistance",
                     "totalDuration"
@@ -14901,6 +15118,11 @@
                     "id": {
                         "type": "integer",
                         "example": 39
+                    },
+                    "uuid": {
+                        "type": "string",
+                        "format": "uuid",
+                        "example": "00000000-0000-0000-0000-000000000000"
                     },
                     "name": {
                         "type": "string",
@@ -14964,6 +15186,7 @@
                 },
                 "required": [
                     "id",
+                    "uuid",
                     "name",
                     "slug",
                     "hashtag",

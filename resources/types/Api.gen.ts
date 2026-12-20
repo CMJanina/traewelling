@@ -712,10 +712,10 @@ export interface StatusUpdateBody {
   /** What type of visibility (0=public, 1=unlisted, 2=followers, 3=private, 4=authenticated, 5=trusted) did the user specify? */
   visibility?: StatusVisibility;
   /**
-   * The ID of the event this status is related to - or null
-   * @example "1"
+   * UUID of the event this status is related to, or null. The legacy ID is still accepted.
+   * @example "00000000-0000-0000-0000-000000000000"
    */
-  eventId?: string | null;
+  eventId?: string | number | null;
   /**
    * Manual departure time set by the user
    * @format date
@@ -787,10 +787,10 @@ export interface CheckinRequestBody {
   /** What type of visibility (0=public, 1=unlisted, 2=followers, 3=private, 4=authenticated, 5=trusted) did the user specify? */
   visibility?: StatusVisibility;
   /**
-   * Id of an event the status should be connected to
-   * @example 1
+   * UUID of an event the status should be connected to. The legacy ID is still accepted.
+   * @example "00000000-0000-0000-0000-000000000000"
    */
-  eventId?: number | null;
+  eventId?: string | number | null;
   /**
    * Should this status be posted to mastodon?
    * @example false
@@ -924,7 +924,7 @@ export interface UpdateProfileInformationRequest {
   /** @example true */
   pointsEnabled?: boolean | null;
   /**
-   * @maxLength 500
+   * @maxLength 255
    * @example "Hi there! I am Gertrud!"
    */
   bio?: string | null;
@@ -1075,6 +1075,12 @@ export interface AdminUserResource {
   mastodonUrl: string | null;
   /** URL of the uploaded profile picture. Null if the user has no uploaded picture. */
   profilePictureUrl: string | null;
+  bio: string | null;
+  profileLinks: ProfileLinkResource[];
+  privateProfile: boolean;
+  preventIndex: boolean;
+  timezone: string;
+  language: string | null;
   /** @format date-time */
   lastLogin: string | null;
   /** @format date-time */
@@ -1408,6 +1414,11 @@ export interface DepartureResource {
 export interface EventAdminResource {
   /** @example 1 */
   id: number;
+  /**
+   * @format uuid
+   * @example "00000000-0000-0000-0000-000000000000"
+   */
+  uuid: string;
   /** @example "Berlin Bahnhofsfest" */
   name: string;
   /** @example "berlin_bahnhofsfest" */
@@ -1440,6 +1451,11 @@ export interface EventAdminResource {
 export interface EventDetailsResource {
   /** @example 39 */
   id: number;
+  /**
+   * @format uuid
+   * @example "00000000-0000-0000-0000-000000000000"
+   */
+  uuid: string;
   /** @example "9_euro_ticket" */
   slug: string;
   /**
@@ -1458,6 +1474,11 @@ export interface EventDetailsResource {
 export interface EventResource {
   /** @example 39 */
   id: number;
+  /**
+   * @format uuid
+   * @example "00000000-0000-0000-0000-000000000000"
+   */
+  uuid: string;
   /** @example "9-Euro-Ticket" */
   name: string;
   /** @example "9_euro_ticket" */
@@ -3271,10 +3292,10 @@ export class Api<
      * @tags Admin
      * @name GetAdminEvent
      * @summary Get a single event for editing.
-     * @request GET:/v1/admin/events/{id}
+     * @request GET:/v1/admin/events/{uuid}
      * @secure
      */
-    getAdminEvent: (id: number, params: RequestParams = {}) =>
+    getAdminEvent: (uuid: string | number, params: RequestParams = {}) =>
       this.request<
         {
           /** Full event data for admin management */
@@ -3282,7 +3303,7 @@ export class Api<
         },
         void
       >({
-        path: `/v1/admin/events/${id}`,
+        path: `/v1/admin/events/${uuid}`,
         method: "GET",
         secure: true,
         format: "json",
@@ -3295,11 +3316,11 @@ export class Api<
      * @tags Admin
      * @name UpdateAdminEvent
      * @summary Update an existing event.
-     * @request PUT:/v1/admin/events/{id}
+     * @request PUT:/v1/admin/events/{uuid}
      * @secure
      */
     updateAdminEvent: (
-      id: number,
+      uuid: string | number,
       data: AdminEventRequest,
       params: RequestParams = {},
     ) =>
@@ -3310,7 +3331,7 @@ export class Api<
         },
         void
       >({
-        path: `/v1/admin/events/${id}`,
+        path: `/v1/admin/events/${uuid}`,
         method: "PUT",
         body: data,
         secure: true,
@@ -3325,12 +3346,12 @@ export class Api<
      * @tags Admin
      * @name DeleteAdminEvent
      * @summary Delete an event.
-     * @request DELETE:/v1/admin/events/{id}
+     * @request DELETE:/v1/admin/events/{uuid}
      * @secure
      */
-    deleteAdminEvent: (id: number, params: RequestParams = {}) =>
+    deleteAdminEvent: (uuid: string | number, params: RequestParams = {}) =>
       this.request<void, void>({
-        path: `/v1/admin/events/${id}`,
+        path: `/v1/admin/events/${uuid}`,
         method: "DELETE",
         secure: true,
         ...params,
@@ -3382,6 +3403,8 @@ export class Api<
             suggestion?: EventSuggestionResource;
             parallelEvents?: {
               id?: number;
+              /** @format uuid */
+              uuid?: string;
               name?: string;
               slug?: string;
               /** @format date */
@@ -3536,7 +3559,8 @@ export class Api<
         body?: string | null;
         visibility: number;
         business?: number | null;
-        eventId?: number | null;
+        /** UUID of the event. The legacy ID is still accepted. */
+        eventId?: string | number | null;
         points?: number | null;
         /** @maxLength 255 */
         moderationNotes?: string | null;
@@ -3679,6 +3703,43 @@ export class Api<
         method: "GET",
         secure: true,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * @description Admin only. Updates the given fields of a user.
+     *
+     * @tags Admin
+     * @name UpdateAdminUser
+     * @summary Update user
+     * @request PUT:/v1/admin/users/{id}
+     * @secure
+     */
+    updateAdminUser: (
+      id: number,
+      data: {
+        /** @maxLength 25 */
+        username?: string;
+        /** @maxLength 50 */
+        displayName?: string;
+        /** @maxLength 255 */
+        bio?: string | null;
+        profileLinks?: ProfileLinkResource[];
+        privateProfile?: boolean;
+        preventIndex?: boolean;
+        /** @example "Europe/Berlin" */
+        timezone?: string;
+        /** @example "de" */
+        language?: string;
+      },
+      params: RequestParams = {},
+    ) =>
+      this.request<void, void>({
+        path: `/v1/admin/users/${id}`,
+        method: "PUT",
+        body: data,
+        secure: true,
+        type: ContentType.Json,
         ...params,
       }),
 
@@ -6892,7 +6953,7 @@ export class Api<
      * @secure
      */
     showStation: (
-      id: number,
+      id: string | number,
       query?: {
         /** Include station identifiers in the response. */
         withIdentifiers?: boolean;
@@ -7148,7 +7209,7 @@ export class Api<
      *
      * @tags Statistics
      * @name GetStatistics
-     * @summary Get personal statistics
+     * @summary Get personal statistics for a date range of at most 731 days, by default the last 4 weeks
      * @request GET:/v1/statistics
      * @secure
      */
@@ -8162,7 +8223,7 @@ export class Api<
     getTrainTrip: (
       query: {
         /**
-         * HAFAS trip ID (fetched from departures)
+         * Trip ID (fetched from departures) or UUID of the trip
          * @example "1|323306|1|80|17072022"
          */
         hafasTripId: string;

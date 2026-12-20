@@ -32,7 +32,7 @@ function close(): void {
 }
 
 async function fetchStation(id: string): Promise<StationResource> {
-    const res = await api.stations.showStation(Number(id));
+    const res = await api.stations.showStation(id);
     const station = res.data?.data;
     if (!station) throw new Error(`Station ${id} not found`);
     return station;

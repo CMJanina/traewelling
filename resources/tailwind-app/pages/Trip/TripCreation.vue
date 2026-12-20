@@ -324,7 +324,7 @@ function submit(): void {
 onMounted(() => {
     const stationId = new URLSearchParams(window.location.search).get('from');
     if (stationId) {
-        api.stations.showStation(Number(stationId)).then((result) => {
+        api.stations.showStation(stationId).then((result) => {
             const station = result.data?.data as StationResource;
             if (station) {
                 originStation.value = station;
